@@ -1,0 +1,18 @@
+CC=g++
+CFLAGS=-g -v
+
+## Create the executable Run
+Run:main.o TextEntry.o bst.o
+	$(CC) main.o TextEntry.o bst.o -o Run
+
+main.o:main.cpp
+	$(CC) $(CFLAGS) -c main.cpp
+
+TextEntry.o:TextEntry.cpp
+	$(CC) $(CFLAGS) -c TextEntry.cpp
+
+bst.o:bst.cpp
+	$(CC) $(CFLAGS) -c bst.cpp
+
+clean:
+	rm -f *.o Run
